@@ -739,7 +739,9 @@
       const statusDot = document.getElementById('syncIndicator');
       const statusText = document.getElementById('syncStatusText');
 
-      if (!firebaseConfig) {
+      const isHostedStandalone = !firebaseConfig || window.location.hostname.endsWith('github.io') || window.location.protocol === 'file:';
+
+      if (isHostedStandalone) {
         isLocalMode = true;
         loadLocalData();
         statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
