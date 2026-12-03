@@ -117,6 +117,20 @@
         </button>
       </div>
     </div>
+    <script>
+      // Immediate visual check so standalone hosts (GitHub Pages / local file) never stall on yellow
+      (function () {
+        var isStandalone = (typeof __firebase_config === 'undefined') ||
+          window.location.hostname.indexOf('github.io') !== -1 ||
+          window.location.protocol === 'file:';
+        if (isStandalone) {
+          var dot = document.getElementById('syncIndicator');
+          var txt = document.getElementById('syncStatusText');
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          if (txt) txt.textContent = 'Device Storage Active • Auto-saved locally in browser';
+        }
+      })();
+    </script>
 
     <!-- Top Grid: AI Photo Scanner + Daily Calorie & Macro Summary -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
