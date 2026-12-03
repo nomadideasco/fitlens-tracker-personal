@@ -151,8 +151,8 @@
           </div>
 
           <!-- Upload / Camera Dropzone -->
-          <div id="dropZone" class="relative border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-5 text-center transition cursor-pointer bg-slate-50/70 group">
-            <input type="file" id="foodImageInput" accept="image/*" capture="environment" class="hidden" />
+          <label for="foodImageInput" id="dropZone" class="block relative border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-5 text-center transition cursor-pointer bg-slate-50/70 group">
+            <input type="file" id="foodImageInput" accept="image/*" class="sr-only" />
             
             <!-- Default Prompt -->
             <div id="uploadPlaceholder" class="space-y-2 py-3">
@@ -170,7 +170,7 @@
                 <i class="fa-solid fa-xmark text-sm"></i>
               </button>
             </div>
-          </div>
+          </label>
 
           <!-- Meal Category & Bilingual Notes -->
           <div class="mt-3 space-y-2.5">
@@ -630,6 +630,14 @@
           <label class="block text-xs font-medium text-slate-600 mb-1">Daily Water Target (ml)</label>
           <input type="number" step="50" id="settingWaterTarget" class="w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
+
+        <div class="pt-2 border-t border-slate-100">
+          <label class="block text-xs font-medium text-slate-600 mb-1">
+            Gemini API Key <span class="text-slate-400 font-normal">(Stored only on this device)</span>
+          </label>
+          <input type="password" id="settingGeminiApiKey" placeholder="AIzaSy..." class="w-full rounded-xl border border-slate-200 px-3 py-2 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <p class="text-[11px] text-slate-400 mt-1">Get a free key at <span class="underline">aistudio.google.com/apikey</span>. Saved locally in your browser—never uploaded to GitHub.</p>
+        </div>
       </div>
 
       <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
@@ -639,52 +647,59 @@
     </div>
   </div>
 
-  <!-- Manual / Edit Meal Modal -->
+  <!-- Manual Entry / Edit Meal Modal -->
   <div id="mealModal" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 id="mealModalTitle" class="text-base font-bold text-slate-800">Manual Meal Entry</h3>
+        <h3 id="mealModalTitle" class="text-base font-bold text-slate-800">
+          <i class="fa-solid fa-utensils text-emerald-600 mr-2"></i>Add Meal Manually
+        </h3>
         <button id="closeMealModalBtn" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
 
-      <input type="hidden" id="editMealId" />
+      <input type="hidden" id="editMealId" value="" />
+
       <div class="space-y-3 text-sm">
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Meal Category</label>
           <select id="modalMealCategory" class="w-full rounded-xl border border-slate-200 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
             <option value="Breakfast">🌅 Breakfast</option>
-            <option value="Lunch">☀️ Lunch</option>
+            <option value="Lunch" selected>☀️ Lunch</option>
             <option value="Dinner">🌙 Dinner</option>
             <option value="Post-Workout / Snack">💪 Post-Workout / Snack</option>
           </select>
         </div>
+
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Food Item <span class="text-slate-400 font-normal">(English or 中文)</span></label>
-          <input type="text" id="modalFoodName" placeholder='e.g., "Chicken Breast Bento / 舒肥雞胸餐盒"' class="w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <label class="block text-xs font-medium text-slate-600 mb-1">Food Item &amp; Portion (EN / 中文)</label>
+          <input type="text" id="modalFoodName" placeholder='e.g., "Grilled Chicken Salad / 舒肥雞沙拉"' class="w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Optional Notes <span class="text-slate-400 font-normal">(English or 中文)</span></label>
-          <input type="text" id="modalFoodNotes" placeholder='e.g., "No rice / 去飯", "Unsweetened / 無糖"' class="w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        </div>
+
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Calories (kcal)</label>
-            <input type="number" id="modalCalories" placeholder="380" class="w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input type="number" id="modalCalories" placeholder="400" class="w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Protein (g)</label>
             <input type="number" step="0.1" id="modalProtein" placeholder="35" class="w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
         </div>
+
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Carbs (g)</label>
-            <input type="number" step="0.1" id="modalCarbs" placeholder="18" class="w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input type="number" step="0.1" id="modalCarbs" placeholder="25" class="w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Fat (g)</label>
-            <input type="number" step="0.1" id="modalFat" placeholder="9" class="w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input type="number" step="0.1" id="modalFat" placeholder="14" class="w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Notes (Optional)</label>
+          <input type="text" id="modalNotes" placeholder='e.g., "No rice / 去飯"' class="w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
       </div>
 
@@ -713,54 +728,161 @@
     let isLocalMode = false;
 
     const LOCAL_STORAGE_KEY = 'fitlens_ai_tracker_data_v1';
+    const LOCAL_API_KEY_STORAGE = 'fitlens_gemini_api_key_v1';
+
+    function getStoredGeminiApiKey() {
+      try {
+        return localStorage.getItem(LOCAL_API_KEY_STORAGE) || '';
+      } catch (e) {
+        return '';
+      }
+    }
 
     function loadLocalData() {
       try {
         const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed.allMeals)) allMeals = parsed.allMeals;
-        if (Array.isArray(parsed.allExercises)) allExercises = parsed.allExercises;
-        if (parsed.allWeights && typeof parsed.allWeights === 'object') allWeights = parsed.allWeights;
-        if (parsed.allWaters && typeof parsed.allWaters === 'object') allWaters = parsed.allWaters;
-        if (parsed.userSettings && typeof parsed.userSettings === 'object') {
-          userSettings = { ...userSettings, ...parsed.userSettings };
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.settings) userSettings = { ...userSettings, ...parsed.settings };
+          if (Array.isArray(parsed.meals)) allMeals = parsed.meals;
+          if (Array.isArray(parsed.exercises)) allExercises = parsed.exercises;
+          if (parsed.weights && typeof parsed.weights === 'object') allWeights = parsed.weights;
+          if (parsed.waters && typeof parsed.waters === 'object') allWaters = parsed.waters;
         }
       } catch (e) {
-        console.error('Failed to read localStorage:', e);
+        console.error('Local storage load error:', e);
       }
     }
 
     function saveLocalData() {
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
-          allMeals,
-          allExercises,
-          allWeights,
-          allWaters,
-          userSettings
+          settings: userSettings,
+          meals: allMeals,
+          exercises: allExercises,
+          weights: allWeights,
+          waters: allWaters
         }));
       } catch (e) {
-        console.error('Failed to write localStorage:', e);
-        showToast('Browser storage full — consider exporting CSV and clearing old photos.', 'error');
+        console.error('Local storage save error:', e);
       }
     }
 
-    // Application State
-// ... existing code ... -->
-    // Initialize Firebase Auth & Listeners (with automatic localStorage fallback)
-    async function initFirebase() {
-      const statusDot = document.getElementById('syncIndicator');
+    // Default User Goals (42F, 162cm, 70kg -> 55kg in 6 months)
+    let userSettings = {
+      calorieTarget: 1400,
+      proteinTarget: 122,
+      carbsTarget: 105,
+      fatTarget: 52,
+      startWeight: 70.0,
+      goalWeight: 55.0,
+      waterTarget: 2100
+    };
+
+    let allMeals = [];
+    let allExercises = [];
+    let allWeights = {};
+    let allWaters = {};
+    let selectedDate = getTodayDateStr();
+    let chartRangeDays = 7;
+
+    let currentImageBase64 = null;
+    let currentImageMimeType = 'image/jpeg';
+    let currentThumbnailDataUrl = '';
+    let pendingMealNote = '';
+
+    let ringChartInstance = null;
+    let trendChartInstance = null;
+
+    const EXERCISE_METS = {
+      Walking: 3.8,
+      Hiking: 6.0,
+      Cycling: 7.5
+    };
+
+    // ==========================================
+    // 2. Utility & Toast Functions
+    // ==========================================
+    function getTodayDateStr() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset();
+      const local = new Date(now.getTime() - offset * 60 * 1000);
+      return local.toISOString().split('T')[0];
+    }
+
+    function shiftDate(dateStr, deltaDays) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + deltaDays);
+      const yyyy = dt.getFullYear();
+      const mm = String(dt.getMonth() + 1).padStart(2, '0');
+      const dd = String(dt.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function formatDisplayDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const today = getTodayDateStr();
+      const formatted = dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      return dateStr === today ? `Today • ${formatted}` : formatted;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white';
+      const icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check text-emerald-400';
+      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-xs font-medium transition-all duration-300 ${bg}`;
+      el.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getActiveWeightKg() {
+      if (allWeights[selectedDate]) return Number(allWeights[selectedDate]);
+      const sortedDates = Object.keys(allWeights).sort();
+      for (let i = sortedDates.length - 1; i >= 0; i--) {
+        if (sortedDates[i] <= selectedDate) return Number(allWeights[sortedDates[i]]);
+      }
+      if (sortedDates.length > 0) return Number(allWeights[sortedDates[sortedDates.length - 1]]);
+      return Number(userSettings.startWeight) || 70.0;
+    }
+
+    function activateLocalMode() {
+      isLocalMode = true;
+      loadLocalData();
+      const indicator = document.getElementById('syncIndicator');
       const statusText = document.getElementById('syncStatusText');
+      if (indicator) indicator.className = 'w-2 h-2 rounded-full bg-emerald-500';
+      if (statusText) statusText.textContent = 'Device Storage Active • Auto-saved locally in browser';
+      updateExerciseBurnEstimate();
+      renderAll();
+    }
 
-      const isHostedStandalone = !firebaseConfig || window.location.hostname.endsWith('github.io') || window.location.protocol === 'file:';
+    // ==========================================
+    // 3. Firebase or Local Storage Boot
+    // ==========================================
+    async function initFirebase() {
+      const isStandaloneHost = !firebaseConfig ||
+        window.location.hostname.includes('github.io') ||
+        window.location.protocol === 'file:';
 
-      if (isHostedStandalone) {
-        isLocalMode = true;
-        loadLocalData();
-        statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        statusText.textContent = 'Device Storage Active • Auto-saved locally in browser';
-        renderAll();
+      if (isStandaloneHost) {
+        activateLocalMode();
         return;
       }
 
@@ -778,378 +900,1067 @@
         onAuthStateChanged(auth, (user) => {
           if (user) {
             currentUser = user;
-            statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-            statusText.textContent = `Cloud Sync Active (ID: ${user.uid.slice(0, 8)}...)`;
-            subscribeToUserData(user.uid);
+            const indicator = document.getElementById('syncIndicator');
+            const statusText = document.getElementById('syncStatusText');
+            if (indicator) indicator.className = 'w-2 h-2 rounded-full bg-emerald-500';
+            if (statusText) statusText.textContent = 'Cloud Sync Active • Auto-saved';
+            subscribeToUserData();
           }
         });
       } catch (err) {
-        console.error('Firebase init error, falling back to localStorage:', err);
-        isLocalMode = true;
-        loadLocalData();
-        statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        statusText.textContent = 'Device Storage Active • Auto-saved locally in browser';
-        renderAll();
+        console.error('Firebase init failed, switching to local storage:', err);
+        activateLocalMode();
       }
     }
 
-    // Subscribe to Private User Collections
-// ... existing code ... -->
-    // Save AI Confirmed Meal to Firestore or localStorage
-    document.getElementById('saveMealLogBtn').addEventListener('click', async () => {
-      if (!isLocalMode && (!currentUser || !db)) {
-        showToast('Storage not connected yet.', 'error');
+    function subscribeToUserData() {
+      if (!currentUser || !db) return;
+      const uid = currentUser.uid;
+
+      onSnapshot(doc(db, 'artifacts', appId, 'users', uid, 'settings', 'goals'), (snap) => {
+        if (snap.exists()) {
+          userSettings = { ...userSettings, ...snap.data() };
+        }
+        updateExerciseBurnEstimate();
+        renderAll();
+      }, (err) => console.error('Settings sync error:', err));
+
+      onSnapshot(collection(db, 'artifacts', appId, 'users', uid, 'meals'), (snap) => {
+        allMeals = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderAll();
+      }, (err) => console.error('Meals sync error:', err));
+
+      onSnapshot(collection(db, 'artifacts', appId, 'users', uid, 'exercises'), (snap) => {
+        allExercises = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderAll();
+      }, (err) => console.error('Exercises sync error:', err));
+
+      onSnapshot(collection(db, 'artifacts', appId, 'users', uid, 'weights'), (snap) => {
+        const map = {};
+        snap.docs.forEach(d => {
+          const data = d.data();
+          if (data.date && data.weight) map[data.date] = Number(data.weight);
+        });
+        allWeights = map;
+        updateExerciseBurnEstimate();
+        renderAll();
+      }, (err) => console.error('Weights sync error:', err));
+
+      onSnapshot(collection(db, 'artifacts', appId, 'users', uid, 'waters'), (snap) => {
+        const map = {};
+        snap.docs.forEach(d => {
+          const data = d.data();
+          if (data.date !== undefined) map[data.date] = Number(data.ml) || 0;
+        });
+        allWaters = map;
+        renderAll();
+      }, (err) => console.error('Waters sync error:', err));
+    }
+
+    // ==========================================
+    // 4. Image Compression & Photo Handlers
+    // ==========================================
+    function processUploadedImage(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Please select a valid image file.', 'error');
         return;
       }
 
-      const foodName = document.getElementById('confirmFoodName').value.trim() || 'Unnamed Meal';
-      const notes = document.getElementById('foodNoteInput').value.trim() || pendingMealNote;
-      const calories = Number(document.getElementById('confirmCalories').value) || 0;
-      const protein = Number(document.getElementById('confirmProtein').value) || 0;
-      const carbs = Number(document.getElementById('confirmCarbs').value) || 0;
-      const fat = Number(document.getElementById('confirmFat').value) || 0;
-      const category = document.getElementById('mealCategorySelect').value;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          // 1. Medium image for Gemini Vision API (max 800px)
+          const maxDim = 800;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const apiDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          currentImageBase64 = apiDataUrl.split(',')[1];
+          currentImageMimeType = 'image/jpeg';
 
-      const btn = document.getElementById('saveMealLogBtn');
+          // 2. Small thumbnail for storage (max 160px)
+          const thumbMax = 160;
+          let tw = img.width;
+          let th = img.height;
+          if (tw > th) {
+            th = Math.round((th * thumbMax) / tw);
+            tw = thumbMax;
+          } else {
+            tw = Math.round((tw * thumbMax) / th);
+            th = thumbMax;
+          }
+          const tCanvas = document.createElement('canvas');
+          tCanvas.width = tw;
+          tCanvas.height = th;
+          tCanvas.getContext('2d').drawImage(img, 0, 0, tw, th);
+          currentThumbnailDataUrl = tCanvas.toDataURL('image/jpeg', 0.65);
+
+          document.getElementById('foodPreviewImg').src = apiDataUrl;
+          document.getElementById('uploadPlaceholder').classList.add('hidden');
+          document.getElementById('imagePreviewWrapper').classList.remove('hidden');
+          document.getElementById('analyzeFoodBtn').disabled = false;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetPhotoUpload() {
+      currentImageBase64 = null;
+      currentThumbnailDataUrl = '';
+      document.getElementById('foodImageInput').value = '';
+      document.getElementById('foodPreviewImg').src = '';
+      document.getElementById('imagePreviewWrapper').classList.add('hidden');
+      document.getElementById('uploadPlaceholder').classList.remove('hidden');
+      document.getElementById('analyzeFoodBtn').disabled = true;
+      document.getElementById('aiResultCard').classList.add('hidden');
+    }
+
+    document.getElementById('foodImageInput').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        processUploadedImage(e.target.files[0]);
+      }
+    });
+
+    const dropZone = document.getElementById('dropZone');
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-emerald-500', 'bg-emerald-50/40');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-emerald-500', 'bg-emerald-50/40');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-emerald-500', 'bg-emerald-50/40');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        processUploadedImage(e.dataTransfer.files[0]);
+      }
+    });
+
+    document.getElementById('clearImageBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      resetPhotoUpload();
+    });
+
+    document.getElementById('cancelConfirmBtn').addEventListener('click', () => {
+      document.getElementById('aiResultCard').classList.add('hidden');
+    });
+
+    // Analyze Food with Gemini Vision API
+    document.getElementById('analyzeFoodBtn').addEventListener('click', async () => {
+      if (!currentImageBase64) {
+        showToast('Please snap or upload a meal photo first.', 'error');
+        return;
+      }
+
+      const apiKey = getStoredGeminiApiKey().trim();
+      if (!apiKey && isLocalMode) {
+        showToast('Please add your Gemini API Key in Settings (⚙️) first.', 'error');
+        document.getElementById('openSettingsBtn').click();
+        return;
+      }
+
+      const btn = document.getElementById('analyzeFoodBtn');
+      const originalHtml = btn.innerHTML;
       btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Analyzing Meal...</span>';
 
-      const newMealObj = {
+      const userNote = document.getElementById('foodNoteInput').value.trim();
+      pendingMealNote = userNote;
+
+      const promptText = `You are a registered dietitian specializing in Taiwanese and international cuisine. Analyze this meal photo and estimate realistic calories and macronutrients (protein, carbs, fat in grams).
+User's optional note (may be in English or Traditional Chinese): "${userNote || 'None'}".
+If the note mentions modifications like "no rice / 去飯", "half rice / 飯減半", "unsweetened / 無糖", or "no skin / 去皮", adjust the estimates accordingly.
+Respond ONLY with valid JSON matching this exact schema:
+{
+  "foodName": "Concise bilingual or clear food name & portion (e.g., Sous-vide Chicken Bento (No Rice) / 舒肥雞胸餐盒去飯)",
+  "calories": 420,
+  "protein": 38,
+  "carbs": 22,
+  "fat": 16,
+  "confidence": "High / Medium",
+  "advice": "1 short encouraging nutrition tip in English tailored to a 1,400 kcal high-protein weight loss goal."
+}`;
+
+      try {
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: promptText },
+                { inlineData: { mimeType: currentImageMimeType || 'image/jpeg', data: currentImageBase64 } }
+              ]
+            }],
+            generationConfig: {
+              responseMimeType: 'application/json'
+            }
+          })
+        });
+
+        if (!response.ok) {
+          const errData = await response.json().catch(() => ({}));
+          throw new Error(errData?.error?.message || `API Error (${response.status})`);
+        }
+
+        const result = await response.json();
+        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        const parsed = JSON.parse(rawText);
+
+        document.getElementById('confirmFoodName').value = parsed.foodName || 'Detected Meal';
+        document.getElementById('confirmCalories').value = Math.round(Number(parsed.calories) || 0);
+        document.getElementById('confirmProtein').value = Number(parsed.protein || 0).toFixed(1);
+        document.getElementById('confirmCarbs').value = Number(parsed.carbs || 0).toFixed(1);
+        document.getElementById('confirmFat').value = Number(parsed.fat || 0).toFixed(1);
+        document.getElementById('aiConfidenceTag').textContent = parsed.confidence ? `Confidence: ${parsed.confidence}` : '';
+        document.getElementById('aiAdviceText').textContent = parsed.advice || 'Review or adjust the numbers above, then tap Log Meal to Dashboard.';
+        document.getElementById('aiResultCard').classList.remove('hidden');
+        showToast('Meal analyzed! Review & log below.');
+      } catch (err) {
+        console.error('Gemini Vision error:', err);
+        showToast(`Analysis failed: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    });
+
+    // Save AI Confirmed Meal
+    document.getElementById('saveMealLogBtn').addEventListener('click', async () => {
+      const foodName = document.getElementById('confirmFoodName').value.trim();
+      if (!foodName) {
+        showToast('Please enter a food name.', 'error');
+        return;
+      }
+
+      const payload = {
         date: selectedDate,
-        category,
+        category: document.getElementById('mealCategorySelect').value,
         foodName,
-        notes,
-        calories,
-        protein,
-        carbs,
-        fat,
-        thumbnail: currentThumbnailDataUrl || '',
-        source: 'AI Photo',
+        notes: pendingMealNote || document.getElementById('foodNoteInput').value.trim(),
+        calories: Math.round(Number(document.getElementById('confirmCalories').value) || 0),
+        protein: Number(document.getElementById('confirmProtein').value) || 0,
+        carbs: Number(document.getElementById('confirmCarbs').value) || 0,
+        fat: Number(document.getElementById('confirmFat').value) || 0,
+        thumbnail: currentThumbnailDataUrl,
         createdAt: Date.now()
       };
 
       try {
         if (isLocalMode) {
-          allMeals.push({ id: 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), ...newMealObj });
+          allMeals.push({ id: 'meal_' + Date.now(), ...payload });
           saveLocalData();
           renderAll();
-        } else {
-          const mealsCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'meals');
-          await addDoc(mealsCol, newMealObj);
+        } else if (currentUser && db) {
+          await addDoc(collection(db, 'artifacts', appId, 'users', currentUser.uid, 'meals'), payload);
         }
-
-        showToast(`Logged "${foodName}" (${calories} kcal)`);
-        resetScannerState();
+        document.getElementById('foodNoteInput').value = '';
+        resetPhotoUpload();
+        showToast('Meal logged to dashboard!');
       } catch (err) {
         console.error('Save meal error:', err);
-        showToast('Failed to save meal. Check your connection.', 'error');
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    // ==========================================
-    // 4. Date Navigation & Weight Logging
-// ... existing code ... -->
-    document.getElementById('saveWeightBtn').addEventListener('click', async () => {
-      if (!isLocalMode && (!currentUser || !db)) return;
-      const val = parseFloat(document.getElementById('quickWeightInput').value);
-      if (isNaN(val) || val < 25 || val > 250) {
-        showToast('Please enter a valid weight in kg.', 'error');
-        return;
-      }
-
-      try {
-        if (isLocalMode) {
-          allWeights[selectedDate] = val;
-          saveLocalData();
-          renderAll();
-        } else {
-          const weightDoc = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'weights', selectedDate);
-          await setDoc(weightDoc, {
-            date: selectedDate,
-            weight: val,
-            updatedAt: Date.now()
-          });
-        }
-        showToast(`Logged ${selectedDate} weight: ${val} kg`);
-      } catch (err) {
-        console.error('Save weight error:', err);
-        showToast('Failed to save weight.', 'error');
-      }
-    });
-
-    // ==========================================
-    // 5. Settings & Manual/Edit Meal Modals
-// ... existing code ... -->
-    document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
-      if (!isLocalMode && (!currentUser || !db)) return;
-      const newSettings = {
-        calorieTarget: Number(document.getElementById('settingCalorieTarget').value) || 1400,
-        proteinTarget: Number(document.getElementById('settingProteinTarget').value) || 122,
-        carbsTarget: Number(document.getElementById('settingCarbsTarget').value) || 105,
-        fatTarget: Number(document.getElementById('settingFatTarget').value) || 52,
-        startWeight: parseFloat(document.getElementById('settingStartWeight').value) || 70.0,
-        goalWeight: parseFloat(document.getElementById('settingGoalWeight').value) || 55.0,
-        waterTarget: Number(document.getElementById('settingWaterTarget').value) || 2100
-      };
-
-      try {
-        if (isLocalMode) {
-          userSettings = newSettings;
-          saveLocalData();
-        } else {
-          const settingsRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'profile');
-          await setDoc(settingsRef, newSettings);
-          userSettings = newSettings;
-        }
-        closeSettings();
-        renderAll();
-        showToast('Goals & targets updated!');
-      } catch (err) {
-        showToast('Failed to save settings.', 'error');
-      }
-    });
-
-    // Quick-switch Calorie Mode (Rest 1,350 / Standard 1,400 / Training 1,450)
-    document.querySelectorAll('.cal-mode-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const targetVal = Number(btn.dataset.calMode);
-        if (!targetVal) return;
-        userSettings.calorieTarget = targetVal;
-        renderAll();
-        const modeLabel = targetVal === 1450 ? 'Training Day' : targetVal === 1350 ? 'Rest Day' : 'Standard Day';
-        if (isLocalMode) {
-          saveLocalData();
-          showToast(`Switched to ${modeLabel} target (${targetVal.toLocaleString()} kcal)`);
-        } else if (currentUser && db) {
-          try {
-            const settingsRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'profile');
-            await setDoc(settingsRef, userSettings);
-            showToast(`Switched to ${modeLabel} target (${targetVal.toLocaleString()} kcal)`);
-          } catch (err) {
-            console.error('Mode update error:', err);
-          }
-        }
-      });
-    });
-
-    // Manual / Edit Meal Modal Handlers
-// ... existing code ... -->
-    window.deleteMealEntry = async (mealId) => {
-      if (!isLocalMode && (!currentUser || !db)) return;
-      try {
-        if (isLocalMode) {
-          allMeals = allMeals.filter(m => m.id !== mealId);
-          saveLocalData();
-          renderAll();
-        } else {
-          await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'meals', mealId));
-        }
-        showToast('Meal entry deleted.', 'info');
-      } catch (err) {
-        console.error('Delete meal error:', err);
-        showToast('Failed to delete entry.', 'error');
-      }
-    };
-
-    document.getElementById('saveModalMealBtn').addEventListener('click', async () => {
-      if (!isLocalMode && (!currentUser || !db)) {
-        showToast('Storage not connected yet.', 'error');
-        return;
-      }
-
-      const editId = document.getElementById('editMealId').value;
-      const category = document.getElementById('modalMealCategory').value;
-      const foodName = document.getElementById('modalFoodName').value.trim();
-      const notes = document.getElementById('modalFoodNotes').value.trim();
-      const calories = Number(document.getElementById('modalCalories').value) || 0;
-      const protein = Number(document.getElementById('modalProtein').value) || 0;
-      const carbs = Number(document.getElementById('modalCarbs').value) || 0;
-      const fat = Number(document.getElementById('modalFat').value) || 0;
-
-      if (!foodName) {
-        showToast('Please enter a food item name.', 'error');
-        return;
-      }
-
-      try {
-        if (editId) {
-          if (isLocalMode) {
-            const idx = allMeals.findIndex(m => m.id === editId);
-            if (idx !== -1) {
-              allMeals[idx] = { ...allMeals[idx], category, foodName, notes, calories, protein, carbs, fat };
-              saveLocalData();
-              renderAll();
-            }
-          } else {
-            const mealRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'meals', editId);
-            await updateDoc(mealRef, { category, foodName, notes, calories, protein, carbs, fat });
-          }
-          showToast(`Updated "${foodName}"`);
-        } else {
-          const newEntry = {
-            date: selectedDate,
-            category,
-            foodName,
-            notes,
-            calories,
-            protein,
-            carbs,
-            fat,
-            thumbnail: '',
-            source: 'Manual',
-            createdAt: Date.now()
-          };
-          if (isLocalMode) {
-            allMeals.push({ id: 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), ...newEntry });
-            saveLocalData();
-            renderAll();
-          } else {
-            const mealsCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'meals');
-            await addDoc(mealsCol, newEntry);
-          }
-          showToast(`Logged "${foodName}" (${calories} kcal)`);
-        }
-        closeMealModal();
-      } catch (err) {
-        console.error('Modal save error:', err);
         showToast('Failed to save meal.', 'error');
       }
     });
 
     // ==========================================
-    // 6. Google Sheets TSV Copy & CSV Export
-// ... existing code ... -->
+    // 5. Exercise, Water & Weight Loggers
+    // ==========================================
+    function updateExerciseBurnEstimate() {
+      const type = document.getElementById('exerciseTypeSelect').value;
+      const mins = Number(document.getElementById('exerciseDurationInput').value) || 0;
+      const weightKg = getActiveWeightKg();
+      const met = EXERCISE_METS[type] || 5.0;
+      const estimated = Math.round(met * weightKg * (mins / 60));
+      document.getElementById('exerciseBurnEstimateInput').value = estimated;
+      document.getElementById('exerciseFormulaHint').textContent = `${type} (${met} MET) × ${weightKg.toFixed(1)} kg`;
+    }
+
+    document.getElementById('exerciseTypeSelect').addEventListener('change', updateExerciseBurnEstimate);
+    document.getElementById('exerciseDurationInput').addEventListener('input', updateExerciseBurnEstimate);
+
     document.getElementById('logExerciseBtn').addEventListener('click', async () => {
-      if (!isLocalMode && (!currentUser || !db)) {
-        showToast('Storage not connected yet.', 'error');
-        return;
-      }
+      const type = document.getElementById('exerciseTypeSelect').value;
+      const duration = Math.max(1, Math.round(Number(document.getElementById('exerciseDurationInput').value) || 0));
+      const caloriesBurned = Math.max(0, Math.round(Number(document.getElementById('exerciseBurnEstimateInput').value) || 0));
 
-      const exerciseType = document.getElementById('exerciseTypeSelect').value;
-      const durationMins = Number(document.getElementById('exerciseDurationInput').value) || 0;
-      const caloriesBurned = Number(document.getElementById('exerciseBurnEstimateInput').value) || 0;
-
-      if (durationMins <= 0 || caloriesBurned <= 0) {
-        showToast('Please enter a valid duration and calorie burn.', 'error');
-        return;
-      }
-
-      const btn = document.getElementById('logExerciseBtn');
-      btn.disabled = true;
-
-      const newExercise = {
+      const payload = {
         date: selectedDate,
-        exerciseType,
-        durationMins,
+        type,
+        duration,
         caloriesBurned,
         createdAt: Date.now()
       };
 
       try {
         if (isLocalMode) {
-          allExercises.push({ id: 'local_ex_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), ...newExercise });
+          allExercises.push({ id: 'ex_' + Date.now(), ...payload });
           saveLocalData();
           renderAll();
-        } else {
-          const exercisesCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'exercises');
-          await addDoc(exercisesCol, newExercise);
+        } else if (currentUser && db) {
+          await addDoc(collection(db, 'artifacts', appId, 'users', currentUser.uid, 'exercises'), payload);
         }
-        showToast(`Logged ${exerciseType} (${durationMins} mins, -${Math.round(caloriesBurned)} kcal)`);
+        showToast(`Logged ${type} (${duration} min • -${caloriesBurned} kcal)`);
       } catch (err) {
-        console.error('Save exercise error:', err);
-        showToast('Failed to save exercise record.', 'error');
-      } finally {
-        btn.disabled = false;
+        console.error('Log exercise error:', err);
+        showToast('Failed to log exercise.', 'error');
       }
     });
 
-    window.deleteExerciseEntry = async (exerciseId) => {
-      if (!isLocalMode && (!currentUser || !db)) return;
-      try {
-        if (isLocalMode) {
-          allExercises = allExercises.filter(e => e.id !== exerciseId);
-          saveLocalData();
-          renderAll();
-        } else {
-          await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'exercises', exerciseId));
-        }
-        showToast('Exercise entry deleted.', 'info');
-      } catch (err) {
-        console.error('Delete exercise error:', err);
-        showToast('Failed to delete exercise entry.', 'error');
-      }
-    };
-
-    // ==========================================
-    // 6C. Water Intake Logging
-    // ==========================================
-    async function logWaterAmount(addMl) {
-      if (!isLocalMode && (!currentUser || !db)) {
-        showToast('Storage not connected yet.', 'error');
-        return;
-      }
-      const currentMl = allWaters[selectedDate] || 0;
-      const updatedMl = Math.max(0, currentMl + addMl);
+    async function addWaterMl(deltaMl) {
+      const currentMl = Number(allWaters[selectedDate]) || 0;
+      const updatedMl = Math.max(0, currentMl + deltaMl);
       try {
         if (isLocalMode) {
           allWaters[selectedDate] = updatedMl;
           saveLocalData();
           renderAll();
-        } else {
-          const waterDoc = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'waters', selectedDate);
-          await setDoc(waterDoc, {
+        } else if (currentUser && db) {
+          await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'waters', selectedDate), {
             date: selectedDate,
-            waterMl: updatedMl,
-            updatedAt: Date.now()
+            ml: updatedMl
           });
         }
-        showToast(`Logged +${addMl} ml water (Total: ${updatedMl.toLocaleString()} ml)`);
+        showToast(deltaMl > 0 ? `+${deltaMl} ml water logged!` : 'Water intake reset.');
       } catch (err) {
-        console.error('Save water error:', err);
-        showToast('Failed to save water intake.', 'error');
+        console.error('Water log error:', err);
+        showToast('Failed to update water intake.', 'error');
       }
     }
 
     document.querySelectorAll('.quick-water-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const ml = Number(btn.dataset.waterMl) || 0;
-        if (ml > 0) logWaterAmount(ml);
+        const ml = Number(btn.dataset.waterMl) || 250;
+        addWaterMl(ml);
       });
     });
 
     document.getElementById('addCustomWaterBtn').addEventListener('click', () => {
       const input = document.getElementById('customWaterInput');
-      const ml = Number(input.value) || 0;
+      const ml = Math.round(Number(input.value) || 0);
       if (ml <= 0) {
-        showToast('Please enter a valid water amount in ml.', 'error');
+        showToast('Enter a valid amount in ml.', 'error');
         return;
       }
-      logWaterAmount(ml);
       input.value = '';
+      addWaterMl(ml);
     });
 
     document.getElementById('resetWaterBtn').addEventListener('click', async () => {
-      if (!isLocalMode && (!currentUser || !db)) return;
       try {
         if (isLocalMode) {
           allWaters[selectedDate] = 0;
           saveLocalData();
           renderAll();
-        } else {
-          const waterDoc = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'waters', selectedDate);
-          await setDoc(waterDoc, {
+        } else if (currentUser && db) {
+          await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'waters', selectedDate), {
             date: selectedDate,
-            waterMl: 0,
-            updatedAt: Date.now()
+            ml: 0
           });
         }
-        showToast(`Reset water intake for ${selectedDate}.`, 'info');
+        showToast('Today\'s water intake reset to 0 ml.');
       } catch (err) {
-        showToast('Failed to reset water intake.', 'error');
+        console.error('Reset water error:', err);
+      }
+    });
+
+    document.getElementById('saveWeightBtn').addEventListener('click', async () => {
+      const val = Number(document.getElementById('quickWeightInput').value);
+      if (!val || val < 25 || val > 300) {
+        showToast('Please enter a valid weight in kg.', 'error');
+        return;
+      }
+      try {
+        if (isLocalMode) {
+          allWeights[selectedDate] = val;
+          saveLocalData();
+          updateExerciseBurnEstimate();
+          renderAll();
+        } else if (currentUser && db) {
+          await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'weights', selectedDate), {
+            date: selectedDate,
+            weight: val
+          });
+        }
+        document.getElementById('quickWeightInput').value = '';
+        showToast(`Logged weight: ${val.toFixed(1)} kg`);
+      } catch (err) {
+        console.error('Save weight error:', err);
+        showToast('Failed to save weight.', 'error');
+      }
+    });
+
+    // Day Mode Quick Switcher (Rest 1,350 / Standard 1,400 / Training 1,450)
+    document.querySelectorAll('.cal-mode-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const newTarget = Number(btn.dataset.calMode) || 1400;
+        userSettings.calorieTarget = newTarget;
+        try {
+          if (isLocalMode) {
+            saveLocalData();
+            renderAll();
+          } else if (currentUser && db) {
+            await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'goals'), userSettings, { merge: true });
+          }
+          showToast(`Daily calorie target set to ${newTarget.toLocaleString()} kcal`);
+        } catch (err) {
+          console.error('Mode switch error:', err);
+        }
+      });
+    });
+
+    // ==========================================
+    // 6. Manual / Edit Meal Modal & Settings Modal
+    // ==========================================
+    function openMealModal(meal = null) {
+      document.getElementById('editMealId').value = meal ? meal.id : '';
+      document.getElementById('mealModalTitle').innerHTML = meal
+        ? '<i class="fa-solid fa-pen-to-square text-emerald-600 mr-2"></i>Edit Meal'
+        : '<i class="fa-solid fa-utensils text-emerald-600 mr-2"></i>Add Meal Manually';
+      document.getElementById('modalMealCategory').value = meal ? meal.category : 'Lunch';
+      document.getElementById('modalFoodName').value = meal ? meal.foodName : '';
+      document.getElementById('modalCalories').value = meal ? meal.calories : '';
+      document.getElementById('modalProtein').value = meal ? meal.protein : '';
+      document.getElementById('modalCarbs').value = meal ? meal.carbs : '';
+      document.getElementById('modalFat').value = meal ? meal.fat : '';
+      document.getElementById('modalNotes').value = meal ? (meal.notes || '') : '';
+      document.getElementById('mealModal').classList.remove('hidden');
+    }
+
+    function closeMealModal() {
+      document.getElementById('mealModal').classList.add('hidden');
+    }
+
+    document.getElementById('openManualModalBtn').addEventListener('click', () => openMealModal(null));
+    document.getElementById('closeMealModalBtn').addEventListener('click', closeMealModal);
+    document.getElementById('cancelMealModalBtn').addEventListener('click', closeMealModal);
+
+    document.getElementById('saveModalMealBtn').addEventListener('click', async () => {
+      const editId = document.getElementById('editMealId').value;
+      const foodName = document.getElementById('modalFoodName').value.trim();
+      if (!foodName) {
+        showToast('Please enter a food name.', 'error');
+        return;
+      }
+
+      const payload = {
+        date: selectedDate,
+        category: document.getElementById('modalMealCategory').value,
+        foodName,
+        calories: Math.round(Number(document.getElementById('modalCalories').value) || 0),
+        protein: Number(document.getElementById('modalProtein').value) || 0,
+        carbs: Number(document.getElementById('modalCarbs').value) || 0,
+        fat: Number(document.getElementById('modalFat').value) || 0,
+        notes: document.getElementById('modalNotes').value.trim()
+      };
+
+      try {
+        if (isLocalMode) {
+          if (editId) {
+            const idx = allMeals.findIndex(m => m.id === editId);
+            if (idx !== -1) allMeals[idx] = { ...allMeals[idx], ...payload };
+          } else {
+            allMeals.push({ id: 'meal_' + Date.now(), ...payload, thumbnail: '', createdAt: Date.now() });
+          }
+          saveLocalData();
+          renderAll();
+        } else if (currentUser && db) {
+          if (editId) {
+            await updateDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'meals', editId), payload);
+          } else {
+            await addDoc(collection(db, 'artifacts', appId, 'users', currentUser.uid, 'meals'), {
+              ...payload,
+              thumbnail: '',
+              createdAt: Date.now()
+            });
+          }
+        }
+        closeMealModal();
+        showToast(editId ? 'Meal updated!' : 'Meal added!');
+      } catch (err) {
+        console.error('Modal save meal error:', err);
+        showToast('Failed to save meal.', 'error');
+      }
+    });
+
+    window.editMealEntry = (id) => {
+      const meal = allMeals.find(m => m.id === id);
+      if (meal) openMealModal(meal);
+    };
+
+    window.deleteMealEntry = async (id) => {
+      try {
+        if (isLocalMode) {
+          allMeals = allMeals.filter(m => m.id !== id);
+          saveLocalData();
+          renderAll();
+        } else if (currentUser && db) {
+          await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'meals', id));
+        }
+        showToast('Meal removed.');
+      } catch (err) {
+        console.error('Delete meal error:', err);
+      }
+    };
+
+    window.deleteExerciseEntry = async (id) => {
+      try {
+        if (isLocalMode) {
+          allExercises = allExercises.filter(e => e.id !== id);
+          saveLocalData();
+          renderAll();
+        } else if (currentUser && db) {
+          await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'exercises', id));
+        }
+        showToast('Exercise removed.');
+      } catch (err) {
+        console.error('Delete exercise error:', err);
+      }
+    };
+
+    // Settings Modal
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      document.getElementById('settingCalorieTarget').value = userSettings.calorieTarget;
+      document.getElementById('settingProteinTarget').value = userSettings.proteinTarget;
+      document.getElementById('settingCarbsTarget').value = userSettings.carbsTarget;
+      document.getElementById('settingFatTarget').value = userSettings.fatTarget;
+      document.getElementById('settingStartWeight').value = userSettings.startWeight;
+      document.getElementById('settingGoalWeight').value = userSettings.goalWeight;
+      document.getElementById('settingWaterTarget').value = userSettings.waterTarget || 2100;
+      document.getElementById('settingGeminiApiKey').value = getStoredGeminiApiKey();
+      document.getElementById('settingsModal').classList.remove('hidden');
+    });
+
+    function closeSettings() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+    document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+    document.getElementById('cancelSettingsBtn').addEventListener('click', closeSettings);
+
+    document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
+      const newApiKey = document.getElementById('settingGeminiApiKey').value.trim();
+      try {
+        if (newApiKey) {
+          localStorage.setItem(LOCAL_API_KEY_STORAGE, newApiKey);
+        } else {
+          localStorage.removeItem(LOCAL_API_KEY_STORAGE);
+        }
+      } catch (e) {
+        console.error('Failed to store API key:', e);
+      }
+
+      const newSettings = {
+        calorieTarget: Math.max(800, Number(document.getElementById('settingCalorieTarget').value) || 1400),
+        proteinTarget: Math.max(20, Number(document.getElementById('settingProteinTarget').value) || 122),
+        carbsTarget: Math.max(10, Number(document.getElementById('settingCarbsTarget').value) || 105),
+        fatTarget: Math.max(10, Number(document.getElementById('settingFatTarget').value) || 52),
+        startWeight: Number(document.getElementById('settingStartWeight').value) || 70.0,
+        goalWeight: Number(document.getElementById('settingGoalWeight').value) || 55.0,
+        waterTarget: Math.max(500, Number(document.getElementById('settingWaterTarget').value) || 2100)
+      };
+
+      userSettings = newSettings;
+      try {
+        if (isLocalMode) {
+          saveLocalData();
+          updateExerciseBurnEstimate();
+          renderAll();
+        } else if (currentUser && db) {
+          await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'goals'), newSettings, { merge: true });
+        }
+        closeSettings();
+        showToast('Goals & API Key saved!');
+      } catch (err) {
+        console.error('Save settings error:', err);
+        showToast('Failed to save goals.', 'error');
       }
     });
 
     // ==========================================
-    // 7. Chart Range Switcher
-// ... existing code ... -->
+    // 7. Rendering Summary, Timeline & Charts
+    // ==========================================
+    function renderDailySummary() {
+      document.getElementById('displayDateLabel').textContent = formatDisplayDate(selectedDate);
+
+      const dayMeals = allMeals.filter(m => m.date === selectedDate);
+      const dayExercises = allExercises.filter(e => e.date === selectedDate);
+
+      const foodCalories = dayMeals.reduce((sum, m) => sum + (Number(m.calories) || 0), 0);
+      const exerciseCalories = dayExercises.reduce((sum, e) => sum + (Number(e.caloriesBurned) || 0), 0);
+      const netCalories = foodCalories - exerciseCalories;
+
+      const totalProtein = dayMeals.reduce((sum, m) => sum + (Number(m.protein) || 0), 0);
+      const totalCarbs = dayMeals.reduce((sum, m) => sum + (Number(m.carbs) || 0), 0);
+      const totalFat = dayMeals.reduce((sum, m) => sum + (Number(m.fat) || 0), 0);
+
+      const target = Number(userSettings.calorieTarget) || 1400;
+      const remaining = target - netCalories;
+      const pct = Math.round((netCalories / target) * 100);
+
+      document.getElementById('targetCaloriesDisplay').textContent = target.toLocaleString();
+      document.getElementById('consumedCaloriesDisplay').textContent = Math.round(foodCalories).toLocaleString();
+      document.getElementById('burnedCaloriesDisplay').textContent = Math.round(exerciseCalories).toLocaleString();
+      document.getElementById('netCaloriesDisplay').textContent = Math.round(netCalories).toLocaleString();
+      document.getElementById('caloriePercentDisplay').textContent = `${pct}%`;
+
+      const remEl = document.getElementById('remainingCaloriesText');
+      const statusBadge = document.getElementById('calorieStatusBadge');
+      if (remaining >= 0) {
+        remEl.textContent = Math.round(remaining).toLocaleString();
+        remEl.className = 'text-2xl font-extrabold text-slate-800';
+        statusBadge.textContent = 'On Track';
+        statusBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700';
+      } else {
+        remEl.textContent = `-${Math.abs(Math.round(remaining)).toLocaleString()}`;
+        remEl.className = 'text-2xl font-extrabold text-rose-600';
+        statusBadge.textContent = 'Over Budget';
+        statusBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-700';
+      }
+
+      // Highlight active day-mode pill
+      document.querySelectorAll('.cal-mode-btn').forEach(btn => {
+        const modeVal = Number(btn.dataset.calMode);
+        if (modeVal === target) {
+          btn.className = 'cal-mode-btn flex-1 py-1.5 px-2 rounded-lg font-semibold bg-white text-emerald-700 shadow-2xs transition';
+        } else {
+          btn.className = 'cal-mode-btn flex-1 py-1.5 px-2 rounded-lg font-medium text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+
+      // Macros
+      const pTarget = Number(userSettings.proteinTarget) || 122;
+      const cTarget = Number(userSettings.carbsTarget) || 105;
+      const fTarget = Number(userSettings.fatTarget) || 52;
+
+      const pPct = Math.round((totalProtein / pTarget) * 100);
+      const cPct = Math.round((totalCarbs / cTarget) * 100);
+      const fPct = Math.round((totalFat / fTarget) * 100);
+
+      document.getElementById('proteinGrams').textContent = totalProtein.toFixed(1);
+      document.getElementById('proteinTargetGrams').textContent = pTarget;
+      document.getElementById('proteinPct').textContent = `${pPct}%`;
+      document.getElementById('proteinBar').style.width = `${Math.min(100, pPct)}%`;
+
+      document.getElementById('carbsGrams').textContent = totalCarbs.toFixed(1);
+      document.getElementById('carbsTargetGrams').textContent = cTarget;
+      document.getElementById('carbsPct').textContent = `${cPct}%`;
+      document.getElementById('carbsBar').style.width = `${Math.min(100, cPct)}%`;
+
+      document.getElementById('fatGrams').textContent = totalFat.toFixed(1);
+      document.getElementById('fatTargetGrams').textContent = fTarget;
+      document.getElementById('fatPct').textContent = `${fPct}%`;
+      document.getElementById('fatBar').style.width = `${Math.min(100, fPct)}%`;
+
+      // Weight Goal Progress
+      const currentW = getActiveWeightKg();
+      const startW = Number(userSettings.startWeight) || 70.0;
+      const goalW = Number(userSettings.goalWeight) || 55.0;
+      const totalLossNeeded = Math.max(0.1, startW - goalW);
+      const lostSoFar = Math.max(0, startW - currentW);
+      const weightPct = Math.min(100, Math.max(0, Math.round((lostSoFar / totalLossNeeded) * 100)));
+      const toGoal = Math.max(0, currentW - goalW);
+
+      document.getElementById('currentWeightDisplay').textContent = currentW.toFixed(1);
+      document.getElementById('goalWeightDisplay').textContent = goalW.toFixed(1);
+      document.getElementById('weightProgressBar').style.width = `${weightPct}%`;
+      document.getElementById('weightDiffText').textContent = `Starting: ${startW.toFixed(1)} kg • ${toGoal.toFixed(1)} kg to goal weight (${weightPct}% complete)`;
+
+      // Water Progress
+      const waterMl = Number(allWaters[selectedDate]) || 0;
+      const waterTarget = Number(userSettings.waterTarget) || 2100;
+      const waterPct = Math.round((waterMl / waterTarget) * 100);
+      document.getElementById('waterConsumedDisplay').textContent = waterMl.toLocaleString();
+      document.getElementById('waterTargetDisplay').textContent = waterTarget.toLocaleString();
+      document.getElementById('waterPctDisplay').textContent = `${waterPct}%`;
+      document.getElementById('waterProgressBar').style.width = `${Math.min(100, waterPct)}%`;
+
+      // Update Donut Ring Chart
+      const usedSlice = Math.max(0, Math.min(target, netCalories));
+      const remSlice = Math.max(0, target - usedSlice);
+      const ringColor = remaining < 0 ? '#f43f5e' : '#10b981';
+
+      const ctx = document.getElementById('calorieRingChart').getContext('2d');
+      if (ringChartInstance) {
+        ringChartInstance.data.datasets[0].data = [usedSlice, remSlice];
+        ringChartInstance.data.datasets[0].backgroundColor = [ringColor, '#e2e8f0'];
+        ringChartInstance.update();
+      } else {
+        ringChartInstance = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Net Consumed', 'Remaining'],
+            datasets: [{
+              data: [usedSlice, remSlice],
+              backgroundColor: [ringColor, '#e2e8f0'],
+              borderWidth: 0,
+              hoverOffset: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            cutout: '76%',
+            plugins: {
+              legend: { display: false },
+              tooltip: { enabled: false }
+            }
+          }
+        });
+      }
+    }
+
+    function renderMealTimeline() {
+      const container = document.getElementById('mealTimelineContainer');
+      const dayMeals = allMeals
+        .filter(m => m.date === selectedDate)
+        .map(m => ({ ...m, entryType: 'meal' }));
+      const dayExercises = allExercises
+        .filter(e => e.date === selectedDate)
+        .map(e => ({ ...e, entryType: 'exercise' }));
+
+      const combined = [...dayMeals, ...dayExercises].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      document.getElementById('mealCountBadge').textContent = `${combined.length} ${combined.length === 1 ? 'Entry' : 'Entries'}`;
+
+      if (combined.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 border border-dashed border-slate-200 rounded-2xl bg-slate-50/60">
+            <div class="w-10 h-10 rounded-full bg-white border border-slate-200 mx-auto flex items-center justify-center text-slate-400 mb-2">
+              <i class="fa-solid fa-bowl-rice"></i>
+            </div>
+            <p class="text-xs font-semibold text-slate-600">No meals or workouts logged for this date yet</p>
+            <p class="text-[11px] text-slate-400 mt-1">Snap a meal photo, enter manually, or log a workout above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = combined.map(item => {
+        if (item.entryType === 'exercise') {
+          const icon = item.type === 'Cycling' ? 'fa-person-biking' : item.type === 'Hiking' ? 'fa-person-hiking' : 'fa-person-walking';
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-orange-50/70 border border-orange-200/80">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
+                  <i class="fa-solid ${icon} text-base"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-orange-100 text-orange-700">Exercise</span>
+                    <span class="text-xs text-slate-500">${item.duration} mins</span>
+                  </div>
+                  <p class="text-sm font-bold text-slate-800 truncate mt-0.5">${escapeHtml(item.type)}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-sm font-extrabold text-orange-600">-${Math.round(item.caloriesBurned)} kcal</span>
+                <button onclick="deleteExerciseEntry('${item.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-white transition" title="Delete Workout">
+                  <i class="fa-solid fa-trash-can text-xs"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        const thumbHtml = item.thumbnail
+          ? `<img src="${item.thumbnail}" alt="${escapeHtml(item.foodName)}" class="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0" />`
+          : `<div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-utensils"></i></div>`;
+
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200/90 hover:border-emerald-300 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              ${thumbHtml}
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(item.category)}</span>
+                  ${item.notes ? `<span class="text-[11px] text-slate-400 truncate">• ${escapeHtml(item.notes)}</span>` : ''}
+                </div>
+                <p class="text-sm font-bold text-slate-800 truncate mt-0.5">${escapeHtml(item.foodName)}</p>
+                <div class="flex items-center gap-2.5 text-[11px] text-slate-500 mt-0.5">
+                  <span class="text-blue-600 font-semibold">P: ${Number(item.protein || 0).toFixed(0)}g</span>
+                  <span class="text-amber-600 font-semibold">C: ${Number(item.carbs || 0).toFixed(0)}g</span>
+                  <span class="text-rose-500 font-semibold">F: ${Number(item.fat || 0).toFixed(0)}g</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="text-sm font-extrabold text-emerald-600 mr-1">${Math.round(item.calories)} kcal</span>
+              <button onclick="editMealEntry('${item.id}')" class="p-1.5 text-slate-400 hover:text-emerald-600 rounded-lg hover:bg-slate-50 transition" title="Edit Meal">
+                <i class="fa-solid fa-pen text-xs"></i>
+              </button>
+              <button onclick="deleteMealEntry('${item.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-slate-50 transition" title="Delete Meal">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTrendChart() {
+      const labels = [];
+      const netCaloriesSeries = [];
+      const targetSeries = [];
+      const weightSeries = [];
+
+      let lastKnownWeight = Number(userSettings.startWeight) || 70.0;
+      const sortedWeightDates = Object.keys(allWeights).sort();
+      const firstDate = shiftDate(selectedDate, -(chartRangeDays - 1));
+      for (const d of sortedWeightDates) {
+        if (d < firstDate) lastKnownWeight = Number(allWeights[d]);
+      }
+
+      for (let i = chartRangeDays - 1; i >= 0; i--) {
+        const dStr = shiftDate(selectedDate, -i);
+        const [, mm, dd] = dStr.split('-');
+        labels.push(`${Number(mm)}/${Number(dd)}`);
+
+        const foodSum = allMeals.filter(m => m.date === dStr).reduce((s, m) => s + (Number(m.calories) || 0), 0);
+        const burnSum = allExercises.filter(e => e.date === dStr).reduce((s, e) => s + (Number(e.caloriesBurned) || 0), 0);
+        netCaloriesSeries.push(Math.round(foodSum - burnSum));
+        targetSeries.push(Number(userSettings.calorieTarget) || 1400);
+
+        if (allWeights[dStr]) lastKnownWeight = Number(allWeights[dStr]);
+        weightSeries.push(lastKnownWeight);
+      }
+
+      const ctx = document.getElementById('trendChart').getContext('2d');
+      if (trendChartInstance) {
+        trendChartInstance.destroy();
+      }
+
+      trendChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              type: 'line',
+              label: 'Weight (kg)',
+              data: weightSeries,
+              borderColor: '#6366f1',
+              backgroundColor: '#6366f1',
+              borderWidth: 2.5,
+              pointRadius: 3.5,
+              tension: 0.3,
+              yAxisID: 'yWeight'
+            },
+            {
+              type: 'line',
+              label: 'Target (kcal)',
+              data: targetSeries,
+              borderColor: '#fb7185',
+              borderDash: [5, 5],
+              borderWidth: 1.5,
+              pointRadius: 0,
+              fill: false,
+              yAxisID: 'yCal'
+            },
+            {
+              type: 'bar',
+              label: 'Net Calories (kcal)',
+              data: netCaloriesSeries,
+              backgroundColor: 'rgba(16, 185, 129, 0.75)',
+              borderRadius: 6,
+              maxBarThickness: 24,
+              yAxisID: 'yCal'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 11 }, color: '#64748b' }
+            },
+            yCal: {
+              type: 'linear',
+              position: 'left',
+              beginAtZero: true,
+              grid: { color: '#f1f5f9' },
+              ticks: { font: { size: 11 }, color: '#64748b' }
+            },
+            yWeight: {
+              type: 'linear',
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              ticks: { font: { size: 11 }, color: '#6366f1' }
+            }
+          }
+        }
+      });
+    }
+
+    function renderAll() {
+      renderDailySummary();
+      renderMealTimeline();
+      renderTrendChart();
+    }
+
+    // ==========================================
+    // 8. Date Navigation, Range Switcher & Google Sheets Export
+    // ==========================================
+    const dateInput = document.getElementById('selectedDateInput');
+    dateInput.value = selectedDate;
+
+    dateInput.addEventListener('change', (e) => {
+      if (e.target.value) {
+        selectedDate = e.target.value;
+        updateExerciseBurnEstimate();
+        renderAll();
+      }
+    });
+
+    document.getElementById('prevDateBtn').addEventListener('click', () => {
+      selectedDate = shiftDate(selectedDate, -1);
+      dateInput.value = selectedDate;
+      updateExerciseBurnEstimate();
+      renderAll();
+    });
+
+    document.getElementById('nextDateBtn').addEventListener('click', () => {
+      selectedDate = shiftDate(selectedDate, 1);
+      dateInput.value = selectedDate;
+      updateExerciseBurnEstimate();
+      renderAll();
+    });
+
+    document.querySelectorAll('.range-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        chartRangeDays = Number(btn.dataset.range) || 7;
+        document.querySelectorAll('.range-btn').forEach(b => {
+          b.className = Number(b.dataset.range) === chartRangeDays
+            ? 'range-btn px-2.5 py-1 rounded-lg font-semibold bg-white text-slate-800 shadow-xs transition'
+            : 'range-btn px-2.5 py-1 rounded-lg font-semibold text-slate-600 hover:text-slate-900 transition';
+        });
+        renderTrendChart();
+      });
+    });
+
+    // Clipboard Helper
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Failed to copy to clipboard.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function buildRowsForExport(filterDate = null) {
+      const meals = filterDate ? allMeals.filter(m => m.date === filterDate) : allMeals;
+      const exercises = filterDate ? allExercises.filter(e => e.date === filterDate) : allExercises;
+      const rows = [];
+
+      meals.forEach(m => {
+        const w = allWeights[m.date] ? Number(allWeights[m.date]).toFixed(1) : '';
+        rows.push([
+          m.date,
+          m.category,
+          m.foodName,
+          m.notes || '',
+          Math.round(Number(m.calories) || 0),
+          Number(m.protein || 0).toFixed(1),
+          Number(m.carbs || 0).toFixed(1),
+          Number(m.fat || 0).toFixed(1),
+          w
+        ]);
+      });
+
+      exercises.forEach(e => {
+        const w = allWeights[e.date] ? Number(allWeights[e.date]).toFixed(1) : '';
+        rows.push([
+          e.date,
+          'Exercise',
+          `${e.type} (${e.duration} mins)`,
+          'Workout Burn',
+          -Math.abs(Math.round(Number(e.caloriesBurned) || 0)),
+          '0.0',
+          '0.0',
+          '0.0',
+          w
+        ]);
+      });
+
+      rows.sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+      return rows;
+    }
+
+    function copySheetsTsv(filterDate = null) {
+      const rows = buildRowsForExport(filterDate);
+      if (rows.length === 0) {
+        showToast('No entries to copy for this selection.', 'error');
+        return;
+      }
+      const tsv = rows.map(r => r.map(cell => String(cell).replace(/\t|\n/g, ' ')).join('\t')).join('\n');
+      copyTextToClipboard(tsv, `Copied ${rows.length} row(s) — ready to paste into Google Sheets!`);
+    }
+
+    function exportGoogleSheetsCsv() {
+      const header = ['Date', 'Meal Type', 'Food Item', 'Notes', 'Calories (kcal)', 'Protein (g)', 'Carbs (g)', 'Fat (g)', 'Current Weight (kg)'];
+      const rows = buildRowsForExport(null);
+      const csvLines = [header, ...rows].map(row =>
+        row.map(val => `"${String(val).replace(/"/g, '""')}"`).join(',')
+      );
+      const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `fitlens-weight-loss-log-${getTodayDateStr()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV exported for Google Sheets!');
+    }
+
+    // Google Sheets Modal & Buttons
+    const sheetsModal = document.getElementById('sheetsModal');
+    document.getElementById('openSheetsModalBtn').addEventListener('click', () => sheetsModal.classList.remove('hidden'));
+    document.getElementById('bannerSheetsLink').addEventListener('click', () => sheetsModal.classList.remove('hidden'));
+    document.getElementById('closeSheetsModalBtn').addEventListener('click', () => sheetsModal.classList.add('hidden'));
+    document.getElementById('doneSheetsModalBtn').addEventListener('click', () => sheetsModal.classList.add('hidden'));
+
+    document.getElementById('copySheetsHeaderBtn').addEventListener('click', () => {
+      const headerTsv = ['Date', 'Meal Type', 'Food Item', 'Notes', 'Calories (kcal)', 'Protein (g)', 'Carbs (g)', 'Fat (g)', 'Current Weight (kg)'].join('\t');
+      copyTextToClipboard(headerTsv, 'Header row copied! Paste into Row 1 of Google Sheets.');
+    });
+
+    document.getElementById('copyDayRowsBtn').addEventListener('click', () => copySheetsTsv(selectedDate));
+    document.getElementById('modalCopySelectedDayBtn').addEventListener('click', () => copySheetsTsv(selectedDate));
+    document.getElementById('modalCopyAllRowsBtn').addEventListener('click', () => copySheetsTsv(null));
+    document.getElementById('exportCsvBtn').addEventListener('click', exportGoogleSheetsCsv);
+    document.getElementById('modalExportCsvBtn').addEventListener('click', exportGoogleSheetsCsv);
+
+    // Boot Application
+    initFirebase();
+  </script>
+</body>
+</html>
